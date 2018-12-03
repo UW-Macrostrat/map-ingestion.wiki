@@ -128,7 +128,7 @@ strike | dip | dip_dir | point_type | certainty | comments | geom | orig_id
 249 | 50 | 339 | axial plane | NULL | isoclinal axial plane of fold - showing strike and dip | WKB or WKT geometry | AA-32
 0 | 0 | NULL | bedding | | horizontal bedding | WKB or WKT | 3189
 
-### Point Attributes Types
+### Point Attributes
 The Macrostrat points system is fairly similar to GeMS. The key fields are direct analogues of Glossary and OrientationPoints fields.
 
 Macrostrat field | GeMS analogue | Examples
