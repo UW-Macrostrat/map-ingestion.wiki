@@ -125,5 +125,5 @@ Macrostrat also uses its own list of simplified line types in the `new_type` and
 
 Macrostrat field | GeMS analogue | Examples
 ----- | ----- | -----
-`new_type` | no analogue | strike-slip fault 
+`new_type` | no analogue | dextral fault -> strike-slip fault 
 `new_direction` | no analogue` | right-lateral
