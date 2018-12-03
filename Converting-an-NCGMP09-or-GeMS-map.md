@@ -3,24 +3,24 @@
 ### Introduction
 The USGS GeMS and NCGMP09 formats are distributed as ESRI File Geodatabases that contain a variety of tables. Macrostrat is principally interested (i.e., required) in the information within the `MapUnitPolys` and `DescriptionOfMapUnits` tables, with secondary interest (i.e., optional) in the `ContactsAndFault`, `OrientationPoints`, `Stations`, and `Glossary` tables.
 
-A geologic map in Macrostrat requires the following information: 
+A geologic map in Macrostrat consists of the following information: 
 
-#### Required
-+ [Polygons Table Outline](#polygons-table-outline)
+#### Polygons (Required)
++ [Polygons General Instructions](#polygons-general-instructions)
 + [Unit Names](#unit-names)
 + [Geologic Ages](#geologic-ages)
 + [Unit Descriptions](#unit-descriptions)
 + [Unit Lithologies](#unit-lithologies)
 
-#### Optional Lines
-+ [Lines Table Outline](#lines-table-outline)
+#### Lines (Optional)
++ [Lines General Instructions](#lines-general-instructions)
 + [Line Types](#line-types)
 
-#### Optional Points
-+ [Points Table Outline](#points-table-outline)
+#### Points (Optional)
++ [Points General Instructions](#points-general-instructions)
 + [Point Attributes](#point-attributes)
 
-## Polygons Table Outline
+## Polygons General Instructions
 The final polygon table should have the following fields. Most of the information from these fields can be found by making a left-join of the `MapUnitPolys` and `DescriptionOfMapUnits` tables.
 
 #### Example of making a left-join in POSTGIS/SQL
@@ -90,17 +90,10 @@ Macrostrat field | GeMS analogue | Examples
 `descrip` | `DescriptionOfMapUnits::Description` **OR** from non-gdb text report | Coarse, feldspathic and lithic volcanic allochthonous conglomerate and sandstone, with minor bedded siltstone/mudstone.
 `comments` | from non-gdb text report | Basement (Eastern Province) sedimentary rocks. Age based on absolute age calculated from stratigraphic age range
 
-## Lines Table Outline
+## Lines General Instructions
 The final lines table should have the following fields. Most of the information from these fields can be found by making a left-join of the `ContactsAndFaults` and `Glossary` tables.
 
-#### Example of making a left-join in POSTGIS/SQL
-
-````SQL
-CREATE TABLE macrostrat_lines AS 
-SELECT * FROM contactsandfaults AS A 
-LEFT JOIN glossary AS B ON A.type = B.term
-````
-#### Final Table
+#### Final Lines Table
 name | type | direction | descrip | new_type | new_direction | geom
 ---- | --- | --- | --- | --- | ---- | ---- 
 Abbott Walker Anticline | Plunging Anticline | plunging SSW_NNE | Anticline, upright, plunging | anticline | plunging | WKB or WKT geometry
@@ -126,10 +119,10 @@ Macrostrat field | GeMS analogue | Examples
 `new_type` | no analogue | dextral fault -> strike-slip fault 
 `new_direction` | no analogue` | right-lateral
 
-## Points Table Outline
+## Points General Instructions
 Macrostrat and its partners do not currently utilize point data, but Macrostrat does store it for potential use in the future. We recommend submitting point data if you have it. The point table should have the following fields. 
 
-#### Final Table
+#### Final Points Table
 strike | dip | dip_dir | point_type | certainty | comments | geom | orig_id
 ---- | --- | --- | --- | --- | ---- | ---- | ----
 249 | 50 | 339 | axial plane | NULL | isoclinal axial plane of fold - showing strike and dip | WKB or WKT geometry | AA-32
