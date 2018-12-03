@@ -8,29 +8,25 @@ A geologic map in Macrostrat requires the following information
 + [Unit Names](#unit-names)
 + [Geologic Ages](#geologic-ages)
 + [Unit Descriptions](#unit-descriptions)
-+ [Unit Lithologies](#lithologies)
++ [Unit Lithologies](#unit-lithologies)
 
 ### MapUnitPolys Table Outline
 The final polygon table should have the following fields. Most of the information from these fields can be found by making a left-join of the `MapUnitPolys` and `DescriptionOfMapUnits` tables.
 
-#### Example in POSTGIS/SQL
+#### Example of making a left-join in POSTGIS/SQL
 
 ````SQL
 CREATE TABLE macrostrat_polys AS 
 SELECT * FROM descriptionfmapunits AS A 
-LEFT JOIN MapUnitPolys AS B ON A.labels = B.labels
+LEFT JOIN mapunitpolys AS B ON A.labels = B.labels
 ````
 
-#### Example in Python
+#### Example of making a left-join in Python
 
 ````python
-import pandas as pd
-import geopandas as gpd
-from shapely.geometry import Point
-from fiona.crs import from_epsg
-import fiona
-
-df = gpd.sjoin(points, polys[['column1', 'column2', 'geometry']], how='left', op='intersects') # Here I am using intersects with left join
+import arcpy
+arcpy.AddJoin_management("MapUnitPolys", "labels", "DescriptionofMapUnits", "labels")
+arcpy.CopyFeatures_management( "macrostrat_polys", "macrostrat_polys.json")
 ````
 
 #### Final Table
