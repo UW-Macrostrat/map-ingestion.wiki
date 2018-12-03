@@ -8,6 +8,7 @@ A geologic map in Macrostrat requires the following information
 + [Unit Names](#unit-names)
 + [Geologic Ages](#geologic-ages)
 + [Unit Descriptions](#unit-descriptions)
++ [Unit Lithologies](#lithologies)
 
 ### MapUnitPolys Table Outline
 The final polygon table should have the following fields. Most of the information from these fields can be found by making a left-join of the `MapUnitPolys` and `DescriptionOfMapUnits` tables.
