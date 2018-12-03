@@ -15,12 +15,10 @@ A geologic map in Macrostrat requires the following information:
 #### Optional Lines
 + [Lines Table Outline](#lines-table-outline)
 + [Line Types](#line-types)
-+ [Line Description](#line-description)
 
 #### Optional Points
 + [Points Table Outline](#points-table-outline)
-+ [Point Type](#point-type)
-+ [Point Description](#point-description)
++ [Point Attributes](#point-attributes)
 
 ## Polygons Table Outline
 The final polygon table should have the following fields. Most of the information from these fields can be found by making a left-join of the `MapUnitPolys` and `DescriptionOfMapUnits` tables.
@@ -127,3 +125,26 @@ Macrostrat field | GeMS analogue | Examples
 ----- | ----- | -----
 `new_type` | no analogue | dextral fault -> strike-slip fault 
 `new_direction` | no analogue` | right-lateral
+
+## Points Table Outline
+Macrostrat does not currently utilize point data, but is capable of storing point data. We recommend submitting point data if you have it. The point table should have the following fields. 
+
+#### Final Table
+strike | dip | dip_dir | point_type | certainty | comments | geom | orig_id
+---- | --- | --- | --- | --- | ---- | ---- | ----
+249 | 50 | 339 | axial plane | NULL | isoclinal axial plane of fold - showing strike and dip | WKB or WKT geometry | AA-32
+0 | 0 | NULL | bedding | | horizontal bedding | WKB or WKT | 3189
+
+### Point Attributes Types
+The Macrostrat points system is fairly similar to GeMS. The key fields are direct analogues of Glossary and OrientationPoints fields.
+
+Macrostrat field | GeMS analogue | Examples
+----- | ----- | -----
+`point_type` | `Glossary::Term` | bedding
+`comments` | `Glossary::Definition` | Inclined bedding - Showing strike and dip
+`certainty` | `OrientationPoints::IdentityConfidence` | accurate
+`strike` | `OrientationPoints::Azimuth` | 110
+`dip` | `OrientationPoints::Inclination` | 90
+`dip_dir` | no analogue | 243
+`orig_id` | `OrientationPoints::Label` | 
+
