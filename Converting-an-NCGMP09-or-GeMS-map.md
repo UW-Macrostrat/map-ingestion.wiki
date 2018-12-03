@@ -14,7 +14,9 @@ The `DescriptionOfMapUnits` table should be left-joined to the `MapUnitPolys` ta
 
 ````SQL
 -- In PostGIS/SQL
-CREATE TABLE macrostrat_polys AS SELECT * FROM descriptionofmapunits AS A LEFT JOIN MapUnitPolys AS B ON A.labels=B.labels
+CREATE TABLE macrostrat_polys AS 
+SELECT * FROM descriptionfmapunits AS A 
+LEFT JOIN MapUnitPolys AS B ON A.labels = B.labels
 ````
 
 ````python
