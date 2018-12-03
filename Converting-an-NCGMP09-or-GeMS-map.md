@@ -14,7 +14,7 @@ A geologic map in Macrostrat requires the following information:
 
 #### Optional Lines
 + [Lines Table Outline](#lines-table-outline)
-+ [Line Type](#line-type)
++ [Line Types](#line-types)
 + [Line Description](#line-description)
 
 #### Optional Points
@@ -100,7 +100,7 @@ The final lines table should have the following fields. Most of the information 
 ````SQL
 CREATE TABLE macrostrat_lines AS 
 SELECT * FROM contactsandfaults AS A 
-LEFT JOIN glossary AS B ON A.type = B.type
+LEFT JOIN glossary AS B ON A.type = B.term
 ````
 #### Final Table
 name | type | direction | descrip | new_type | new_direction | geom
@@ -109,5 +109,21 @@ Abbott Walker Anticline | Plunging Anticline | plunging SSW_NNE | Anticline, upr
 Acaena Fault | fault | NULL | inactive, location accurate, secondary motion: unknown | fault | NULL | WKB or WKT
 Alpine Fault | dextral fault | NULL | active, location concealed; secondary motion: unknown | strike-slip fault | right-lateral | WKB or WKT
 
+### Line Types
+Macrostrat uses a similar type system to GeMS and NCGMP09. Each line is assigned a type with a description. Macrostrat also separates out the `direction` of a feature (e.g., the direction of plunge or dip), but there is no direct analogue of this field in the ContactsAndFaults table. 
 
+Macrostrat field | GeMS analogue | Examples
+----- | ----- | -----
+`name` | `Glossary::Term` | contact* 
+`type` | `Glossary::Term` | contact
+`direction` | no analogue | dipping W**
+`descrip` | `Glossary::Definition` | Very general concept representing any kind of surface separating two geologic units.
+* `name` will be the same as `type`
+** `direction` is often expressed as abbreviation - e.g., West = W, East-Southeast = ESE
 
+Macrostrat also uses its own list of simplified line types in the `new_type` and `new_direction` fields. The list of accepted macrostrat types can be found on the [Line Types]() page of the wiki. You will have to manually identify the best Macrostrat Line Type analogue to the original type provided in the .gdb. If you cannot find any reasonable equivalents from the available list, then this field should be left blank.
+
+Macrostrat field | GeMS analogue | Examples
+----- | ----- | -----
+`new_type` | no analogue | strike-slip fault 
+`new_direction` | no analogue` | right-lateral
