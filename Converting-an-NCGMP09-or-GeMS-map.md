@@ -36,7 +36,7 @@ df = gpd.sjoin(points, polys[['column1', 'column2', 'geometry']], how='left', op
 
 name | strat_name | t_interval | b_interval | liths | description | comments | geom
 ---- | --- | --- | --- | --- | ---- | ---- | ----
-Lexington Limestone | Lexington Limestone Formation | Edenian | Kirkfieldian | limestone; shale | GeMS text description | PDF Report text description of different | A WKB or WKT geometry
+Lexington Limestone | Lexington Limestone Formation | Edenian | Kirkfieldian | limestone; shale | Text description from GeMS DB | Text Description from PDF report *if different* from GeMS DB | A WKB or WKT geometry
 
 ### Unit Names
 Macrostrat has two separate conceptions of a unit name: `name` and `strat_name`.
@@ -66,9 +66,23 @@ Macrostrat field | GeMS analogue | Examples
 All geologic ages need to come from officially recognized geologic timescales - e.g., the International Commission for Stratigraphy. You can find a comprehensive list of recognized geologic time intervals at https://macrostrat.org/api/v2/defs/intervals?all.
 
 ### Unit Descriptions
-Unit descriptions for Macrostrat maps must be fully embedded in the attribute tables. Many geologoic maps will have two separate types of unit description: 1) a shorter description in the `description` field of the DescriptionOfMapUnits table and 2) a longer description held in a separate PDF report. Both types of information should be added to the final Macrostrat table.
+Unit descriptions for Macrostrat maps must be fully embedded in the attribute tables. Many geologoic maps will have three separate types of unit description: Type 1) a shorter description in the `description` field of the DescriptionOfMapUnits table, Type 2) miscellaneous comments in the `comments` field of the DescriptionOfMapUnits table and Type 3) a text description of the units held in a separate PDF report. Macrostrat has a complex hierarchy of preference for which type of information should be placed in which field depending on the information available in the original map, which is detailed below
 
+Macrostrat field | GeMS analogue | Examples
+----- | ----- | -----
+`description` | *** | Coarse, feldspathic and lithic volcanic allochthonous conglomerate and sandstone, with minor bedded siltstone/mudstone.
+`comments` | *** | Basement (Eastern Province) sedimentary rocks. Age based on absolute age calculated from stratigraphic age range
 
+#### description field
+The description field should ideally include all text information from the `Description` field of the MapUnitDescriptions table (Type 1). If, however, the `MapUnitDescriptions::Description` field is blank, and the description is *instead* included in a separate PDF report (Type 3) then those descriptions should be used. *Maps without any unit descriptions are not desired.*
 
+#### comments field
+If the `description` field is filled out with information from the `MapUnitDescriptions::Description` field of the GeMS database (Type 1), then any *new* information contained in a separate report (Type 3) should be placed in the `comments` field. 
+
+If no new information is included in the separate text report or if no text report exists, then the `comments` field can be left blank OR filled with information from the `MapUnitDescriptoins:Comments` field of the geodatabase (Type 2).
+
+Importantly, if Type 3 information is placed in the `comments` field, then Type 2 information is not included.
+
+ 
 
 
