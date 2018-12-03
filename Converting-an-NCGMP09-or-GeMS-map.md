@@ -74,10 +74,10 @@ Macrostrat field | GeMS analogue | Examples
 `comments` | *** | Basement (Eastern Province) sedimentary rocks. Age based on absolute age calculated from stratigraphic age range
 
 #### description field
-The description field should ideally include all text information from the `Description` field of the MapUnitDescriptions table (Type 1). If, however, the `MapUnitDescriptions::Description` field is blank, and the description is *instead* included in a separate PDF report (Type 3) then those descriptions should be used. *Maps without any unit descriptions are not desired.*
+The description field should ideally include all text information from the `Description` field of the MapUnitDescriptions table (Type 1). If, however, the `MapUnitDescriptions::Description` field is blank, and the description is *instead* included in a separate PDF report (Type 3) then those descriptions should be used. **Maps without any unit descriptions are inadmissible.**
 
 #### comments field
-If the `description` field is filled out with information from the `MapUnitDescriptions::Description` field of the GeMS database (Type 1), then any *new* information contained in a separate report (Type 3) should be placed in the `comments` field. 
+If the `description` field is filled out with information from the `MapUnitDescriptions::Description` field of the GeMS database (Type 1), then any **new** information contained in a separate report (Type 3) should be placed in the `comments` field. 
 
 If no new information is included in the separate text report or if no text report exists, then the `comments` field can be left blank OR filled with information from the `MapUnitDescriptoins:Comments` field of the geodatabase (Type 2).
 
