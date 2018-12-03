@@ -112,7 +112,7 @@ Macrostrat field | GeMS analogue | Examples
 * `name` will be the same as `type`
 ** `direction` is often expressed as abbreviation - e.g., West = W, East-Southeast = ESE
 
-Macrostrat also uses its own list of simplified line types in the `new_type` and `new_direction` fields. The list of accepted types can be found on the [Line Types]() page of the wiki. You will have to manually identify the best Macrostrat analogue to the original type provided in the .gdb. If you cannot find any reasonable equivalents from the available list, then this field should be left blank.
+Macrostrat also uses its own list of simplified line types in the `new_type` and `new_direction` fields. The list of accepted types can be found [here](https://github.com/UW-Macrostrat/burwell-processing/blob/master/lines.md). You will have to manually identify the best Macrostrat analogue to the original type provided in the .gdb. If you cannot find any reasonable equivalents from the available list, then this field should be left blank.
 
 Macrostrat field | GeMS analogue | Examples
 ----- | ----- | -----
