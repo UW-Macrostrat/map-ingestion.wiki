@@ -51,7 +51,7 @@ Macrostrat field | GeMS analogue | Examples
 ----- | ----- | -----
 `name` | `DescriptionOfMapUnits::Name` | "Chemehuevi Formation, gravel unit, sand facies"; Pleistocene Alluvium"
 
-The 'name' field is a relatively unrestricted field with almost no limitations or standards attached. This is by design to give geologists the freedom to describe/name their units according to their own conscience. The only limitation has to do with age information. Age information should only be incorporated into the name of unit if that unit is a generic unit types - e.g., Pleistocene Alluvium, Holocene River Deposits. Named units should NOT have the age attached - e.g., Lexington Limestone ~~(Ordovician)~~, ~~Lower Silurian~~Crab Orchard Group.
+The 'name' field is a relatively unrestricted field with almost no limitations or standards attached. This is by design to give geologists the freedom to describe/name their units according to their own conscience. The only limitation is that age should not be part of the name UNLESS if it is a generic unit name - e.g., Pleistocene Alluvium, Holocene River Deposits. Named units should NOT have an age attached - e.g., Lexington Limestone ~~(Ordovician)~~, ~~Lower Silurian~~Crab Orchard Group.
 
 Macrostrat field | GeMS analogue | Examples
 ----- | ----- | -----
@@ -62,7 +62,7 @@ The `strat_name` field is a formal field that is validated against the lexicon o
 If your unit name is not currently recognized by Macrostrat, you will have to submit a new unit name (see [Submitting New Strat Names]()). Please note that all strat names need to be attached to a citable (i.e., published), peer-reviewed reference.
 
 ### Geologic Ages
-Macrostrat expresses all of its ages as `t_interval` (top interval) and `b_interval` (bottom_interval). Despite the names, these ages are chronostratigraphic rather than lithostratigraphic - i.e., top interval is always the youngest inteveral and bottom interval is always the oldest interval, ***even if the bed is overturned***.
+Macrostrat expresses all of its ages as `t_interval` (top interval) and `b_interval` (bottom_interval). Despite the names, these ages are chronostratigraphic rather than lithostratigraphic - i.e., top interval is always the youngest interval and bottom interval is always the oldest interval, ***even if the bed is overturned***.
 
 Macrostrat field | GeMS analogue | Examples
 ----- | ----- | -----
@@ -74,7 +74,7 @@ All geologic ages need to come from officially recognized geologic timescales - 
 ### Unit Lithologies
 Explicitly listed lithologies are a key feature of the Macrostrat database. Maps that do not report any liths are **inadmissible**. A list of accepted lithologies can be found at https://macrostrat.org/api/v2/defs/lithologies?all.
 
-This should be as complete of a list as possible and may include information taken from any source associated with the published geologic map - e.g., the text report, the .gdb attribute tables.
+This should be as complete of a list as possible and may include information taken from any source associated with the published geologic map - e.g., a supplemental text report, the .gdb attribute tables.
 
 Macrostrat field | GeMS analogue | Examples
 ----- | ----- | -----
@@ -119,7 +119,7 @@ Macrostrat field | GeMS analogue | Examples
 * `name` will be the same as `type`
 ** `direction` is often expressed as abbreviation - e.g., West = W, East-Southeast = ESE
 
-Macrostrat also uses its own list of simplified line types in the `new_type` and `new_direction` fields. The list of accepted macrostrat types can be found on the [Line Types]() page of the wiki. You will have to manually identify the best Macrostrat Line Type analogue to the original type provided in the .gdb. If you cannot find any reasonable equivalents from the available list, then this field should be left blank.
+Macrostrat also uses its own list of simplified line types in the `new_type` and `new_direction` fields. The list of accepted types can be found on the [Line Types]() page of the wiki. You will have to manually identify the best Macrostrat analogue to the original type provided in the .gdb. If you cannot find any reasonable equivalents from the available list, then this field should be left blank.
 
 Macrostrat field | GeMS analogue | Examples
 ----- | ----- | -----
@@ -127,7 +127,7 @@ Macrostrat field | GeMS analogue | Examples
 `new_direction` | no analogue` | right-lateral
 
 ## Points Table Outline
-Macrostrat does not currently utilize point data, but is capable of storing point data. We recommend submitting point data if you have it. The point table should have the following fields. 
+Macrostrat and its partners do not currently utilize point data, but Macrostrat does store it for potential use in the future. We recommend submitting point data if you have it. The point table should have the following fields. 
 
 #### Final Table
 strike | dip | dip_dir | point_type | certainty | comments | geom | orig_id
