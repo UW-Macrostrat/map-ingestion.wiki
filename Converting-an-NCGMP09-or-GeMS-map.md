@@ -146,5 +146,5 @@ Macrostrat field | GeMS analogue | Examples
 `strike` | `OrientationPoints::Azimuth` | 110
 `dip` | `OrientationPoints::Inclination` | 90
 `dip_dir` | no analogue | 243
-`orig_id` | `OrientationPoints::Label` | 
+`orig_id` | `Stations::StationID` or `Stations::FieldSampleID` or `OrientationPoints::StationID`| 1342
 
