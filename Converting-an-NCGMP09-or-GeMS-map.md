@@ -21,6 +21,6 @@ Macrostrat field | GeMS analogue | Examples
 ----- | ----- | -----
 `strat_name` | `DescriptionOfMapUnits::Name` | "Chemehuevi Formation, gravel unit, sand facies" -> Chemehuevi Formation"
 
-The `strat_name` field is a formal field that is validated against the lexicon of recognized unit names in the Macrostrat Database. This lexicon comes from a variety of sources - e.g., the [U.S.G.S. Lexicon](https://ngmdb.usgs.gov/Geolex/search). You can find the list of recognized Macrostrat names at https://macrostrat.org/api/v2/defs/strat_names?all.
+The `strat_name` field is a formal field that is validated against the lexicon of recognized unit names in the Macrostrat Database. This lexicon comes from a variety of sources - e.g., the [U.S.G.S. Lexicon](https://ngmdb.usgs.gov/Geolex/search). You can find the list of currently recognized Macrostrat names at https://macrostrat.org/api/v2/defs/strat_names?all.
 
-**The Macrostrat database will algorithmically populate this field, and you can leave it blank**. However, you may wish to check to see if all names used in your geologic map are recognized by Macrostrat. If you have a name that is not currenlty validated, you can submit a new unit name [here]().
+You may wish to check to see if all names used in your geologic map are recognized by Macrostrat. If you have a name that is not currently in Macrostrat, you can submit a new unit name [here]().
