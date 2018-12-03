@@ -4,9 +4,29 @@
 The USGS GeMS and NCGMP09 formats are distributed as ESRI File Geodatabases that contain a variety of tables. Macrostrat is principally interested (i.e., required) in the information within the `MapUnitPolys` and `DescriptionOfMapUnits` tables, with secondary interest (i.e., optional) in the `ContactsAndFault`, `OrientationPoints`, `Stations`, and `Glossary` tables.
 
 A geologic map in Macrostrat requires the following information
++ [Preliminary Preparation of MapUnitPolys Table](#mapunitpolys)
 + [Unit Names](#unit-names)
-+ Geologic Ages
++ [Geologic Ages](#geologic-ages)
++ [Unit Descriptions](#unit-descriptions)
 
+### MapUnitPolys Table
+The `DescriptionOfMapUnits` table should be left-joined to the `MapUnitPolys` table.
+
+````SQL
+-- In PostGIS/SQL
+CREATE TABLE macrostrat_polys AS SELECT * FROM descriptionofmapunits AS A LEFT JOIN MapUnitPolys AS B ON A.labels=B.labels
+````
+
+````python
+# In python using geopandas and fiona
+import pandas as pd
+import geopandas as gpd
+from shapely.geometry import Point
+from fiona.crs import from_epsg
+import fiona
+
+df = gpd.sjoin(points, polys[['column1', 'column2', 'geometry']], how='left', op='intersects') # Here I am using intersects with left join
+````
 
 ### Unit Names
 Macrostrat has two separate conceptions of a unit name: `name` and `strat_name`.
@@ -23,4 +43,20 @@ Macrostrat field | GeMS analogue | Examples
 
 The `strat_name` field is a formal field that is validated against the lexicon of recognized unit names in the Macrostrat Database. This lexicon comes from a variety of sources - e.g., the [U.S.G.S. Lexicon](https://ngmdb.usgs.gov/Geolex/search). You can find the list of currently recognized Macrostrat names at https://macrostrat.org/api/v2/defs/strat_names?all.
 
-You may wish to check to see if all names used in your geologic map are recognized by Macrostrat. If you have a name that is not currently in Macrostrat, you can submit a new unit name [here]().
+If your unit name is not currently recognized by Macrostrat, you will have to submit a new unit name (see [Submitting New Strat Names]()). Please note that all strat names need to be attached to a citable (i.e., published), peer-reviewed reference.
+
+### Geologic Ages
+Macrostrat expresses all of its ages as `t_interval` (top interval) and `b_interval` (bottom_interval). Despite the names, these ages are chronostratigraphic rather than lithostratigraphic - i.e., top interval is always the youngest inteveral and bottom interval is always the oldest interval, ***even if the bed is overturned***.
+
+Macrostrat field | GeMS analogue | Examples
+----- | ----- | -----
+`t_interval` | `DescriptionOfMapUnits::Age` | "Pleistocene -> Pleistocene"; "Cretaceous - Eocene" -> "Eocene"
+`b_interval` | `DescriptionOfMapUnits::Age` | "Pleistocene -> Pleistocene"; "Cretaceous - Eocene" -> "Cretaceous"
+
+All geologic ages need to come from officially recognized geologic timescales - e.g., the International Commission for Stratigraphy. You can find a comprehensive list of recognized geologic time intervals at https://macrostrat.org/api/v2/defs/intervals?all.
+
+### Unit Descriptions
+Unit descriptions for Macrostrat maps are fully embedded in the attribute table.
+
+
+
