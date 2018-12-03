@@ -3,22 +3,34 @@
 ### Introduction
 The USGS GeMS and NCGMP09 formats are distributed as ESRI File Geodatabases that contain a variety of tables. Macrostrat is principally interested (i.e., required) in the information within the `MapUnitPolys` and `DescriptionOfMapUnits` tables, with secondary interest (i.e., optional) in the `ContactsAndFault`, `OrientationPoints`, `Stations`, and `Glossary` tables.
 
-A geologic map in Macrostrat requires the following information
-+ [MapUnitPolys Table Outline](#mapunitpolys)
+A geologic map in Macrostrat requires the following information: 
+
+#### Required
++ [Polygons Table Outline](#polygons-table-outline)
 + [Unit Names](#unit-names)
 + [Geologic Ages](#geologic-ages)
 + [Unit Descriptions](#unit-descriptions)
 + [Unit Lithologies](#unit-lithologies)
 
-### MapUnitPolys Table Outline
+#### Optional Lines
++ [Lines Table Outline](#lines-table-outline)
++ [Line Type](#line-type)
++ [Line Description](#line-description)
+
+#### Optional Points
++ [Points Table Outline](#points-table-outline)
++ [Point Type](#point-type)
++ [Point Description](#point-description)
+
+## Polygons Table Outline
 The final polygon table should have the following fields. Most of the information from these fields can be found by making a left-join of the `MapUnitPolys` and `DescriptionOfMapUnits` tables.
 
 #### Example of making a left-join in POSTGIS/SQL
 
 ````SQL
 CREATE TABLE macrostrat_polys AS 
-SELECT * FROM descriptionfmapunits AS A 
-LEFT JOIN mapunitpolys AS B ON A.labels = B.labels
+SELECT * FROM mapunitpolys AS A 
+LEFT JOIN descriptionfmapunits AS B ON A.labels = B.labels
 ````
 
 #### Example of making a left-join in Python
@@ -30,7 +42,6 @@ arcpy.CopyFeatures_management( "macrostrat_polys", "macrostrat_polys.json")
 ````
 
 #### Final Table
-
 name | strat_name | t_interval | b_interval | liths | description | comments | geom
 ---- | --- | --- | --- | --- | ---- | ---- | ----
 Lexington Limestone | Lexington Limestone Formation | Edenian | Kirkfieldian | limestone; shale | Text description from the .gdb | Text Description from PDF report *if different* from .gdb | A WKB or WKT geometry
@@ -78,5 +89,25 @@ The former should go in the `descrip` field and the latter should go in the `com
 
 Macrostrat field | GeMS analogue | Examples
 ----- | ----- | -----
-`descrip` | DescriptionOfMapUnits::Description **OR** from non-gdb text report | Coarse, feldspathic and lithic volcanic allochthonous conglomerate and sandstone, with minor bedded siltstone/mudstone.
+`descrip` | `DescriptionOfMapUnits::Description` **OR** from non-gdb text report | Coarse, feldspathic and lithic volcanic allochthonous conglomerate and sandstone, with minor bedded siltstone/mudstone.
 `comments` | from non-gdb text report | Basement (Eastern Province) sedimentary rocks. Age based on absolute age calculated from stratigraphic age range
+
+## Lines Table Outline
+The final lines table should have the following fields. Most of the information from these fields can be found by making a left-join of the `ContactsAndFaults` and `Glossary` tables.
+
+#### Example of making a left-join in POSTGIS/SQL
+
+````SQL
+CREATE TABLE macrostrat_lines AS 
+SELECT * FROM contactsandfaults AS A 
+LEFT JOIN glossary AS B ON A.type = B.type
+````
+#### Final Table
+name | type | direction | descrip | new_type | new_direction | geom
+---- | --- | --- | --- | --- | ---- | ---- 
+Abbott Walker Anticline | Plunging Anticline | plunging SSW_NNE | Anticline, upright, plunging | anticline | plunging | WKB or WKT geometry
+Acaena Fault | fault | NULL | inactive, location accurate, secondary motion: unknown | fault | NULL | WKB or WKT
+Alpine Fault | dextral fault | NULL | active, location concealed; secondary motion: unknown | strike-slip fault | right-lateral | WKB or WKT
+
+
+
