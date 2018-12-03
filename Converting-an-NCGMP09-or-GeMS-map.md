@@ -4,23 +4,25 @@
 The USGS GeMS and NCGMP09 formats are distributed as ESRI File Geodatabases that contain a variety of tables. Macrostrat is principally interested (i.e., required) in the information within the `MapUnitPolys` and `DescriptionOfMapUnits` tables, with secondary interest (i.e., optional) in the `ContactsAndFault`, `OrientationPoints`, `Stations`, and `Glossary` tables.
 
 A geologic map in Macrostrat requires the following information
-+ [Preliminary Preparation of MapUnitPolys Table](#mapunitpolys)
++ [MapUnitPolys Table Outline](#mapunitpolys)
 + [Unit Names](#unit-names)
 + [Geologic Ages](#geologic-ages)
 + [Unit Descriptions](#unit-descriptions)
 
-### MapUnitPolys Table
-The `DescriptionOfMapUnits` table should be left-joined to the `MapUnitPolys` table.
+### MapUnitPolys Table Outline
+The final polygon table should have the following fields. Most of the information from these fields can be found by making a left-join of the `MapUnitPolys` and `DescriptionOfMapUnits` tables.
+
+#### Example in POSTGIS/SQL
 
 ````SQL
--- In PostGIS/SQL
 CREATE TABLE macrostrat_polys AS 
 SELECT * FROM descriptionfmapunits AS A 
 LEFT JOIN MapUnitPolys AS B ON A.labels = B.labels
 ````
 
+#### Example in Python
+
 ````python
-# In python using geopandas and fiona
 import pandas as pd
 import geopandas as gpd
 from shapely.geometry import Point
@@ -29,6 +31,12 @@ import fiona
 
 df = gpd.sjoin(points, polys[['column1', 'column2', 'geometry']], how='left', op='intersects') # Here I am using intersects with left join
 ````
+
+#### Final Table
+
+name | strat_name | t_interval | b_interval | liths | description | comments | geom
+---- | --- | --- | --- | --- | ---- | ---- | ----
+Lexington Limestone | Lexington Limestone Formation | Edenian | Kirkfieldian | limestone; shale | GeMS text description | PDF Report text description of different | A WKB or WKT geometry
 
 ### Unit Names
 Macrostrat has two separate conceptions of a unit name: `name` and `strat_name`.
@@ -58,7 +66,9 @@ Macrostrat field | GeMS analogue | Examples
 All geologic ages need to come from officially recognized geologic timescales - e.g., the International Commission for Stratigraphy. You can find a comprehensive list of recognized geologic time intervals at https://macrostrat.org/api/v2/defs/intervals?all.
 
 ### Unit Descriptions
-Unit descriptions for Macrostrat maps are fully embedded in the attribute table.
+Unit descriptions for Macrostrat maps must be fully embedded in the attribute tables. Many geologoic maps will have two separate types of unit description: 1) a shorter description in the `description` field of the DescriptionOfMapUnits table and 2) a longer description held in a separate PDF report. Both types of information should be added to the final Macrostrat table.
+
+
 
 
 
