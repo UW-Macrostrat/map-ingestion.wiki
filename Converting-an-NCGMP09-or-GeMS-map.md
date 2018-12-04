@@ -8,7 +8,7 @@ A geologic map in Macrostrat consists of the following information:
 #### Polygons (Required)
 + [Polygons General Instructions](#polygons-general-instructions)
 + [Unit Names](#unit-names)
-+ [Geologic Ages](#geologic-ages)
++ [Geologic Intervals](#geologic-intervals)
 + [Unit Descriptions](#unit-descriptions)
 + [Unit Lithologies](#unit-lithologies)
 
@@ -19,6 +19,9 @@ A geologic map in Macrostrat consists of the following information:
 #### Points (Optional)
 + [Points General Instructions](#points-general-instructions)
 + [Point Attributes](#point-attributes)
+
+#### GIS Formats
++ [Accepted GIS Formats](#accepted-gis-formats)
 
 ## Polygons General Instructions
 The final polygon table should have the following fields. Most of the information from these fields can be found by making a left-join of the `MapUnitPolys` and `DescriptionOfMapUnits` tables.
@@ -40,7 +43,7 @@ arcpy.CopyFeatures_management( "macrostrat_polys", "macrostrat_polys.json")
 ````
 
 #### Final Table
-name | strat_name | t_interval | b_interval | liths | description | comments | geom
+[name](#unit-names) | [strat_name](#unit-names) | [t_interval](#geologic-intervals) | [b_interval](#geologic-intervals) | [liths](#unit-lithologies) | [description](#unit-descriptions) | [comments](#unit-descriptions) | geom
 ---- | --- | --- | --- | --- | ---- | ---- | ----
 Lexington Limestone | Lexington Limestone Formation | Edenian | Kirkfieldian | limestone; shale | Text description from the .gdb | Text Description from PDF report *if different* from .gdb | A WKB or WKT geometry
 
@@ -59,7 +62,7 @@ Macrostrat field | GeMS analogue | Examples
 
 The `strat_name` field is a formal field that is validated against the lexicon of recognized unit names in the Macrostrat Database. This lexicon comes from a variety of sources - e.g., the [U.S.G.S. Lexicon](https://ngmdb.usgs.gov/Geolex/search). You can find the list of currently recognized Macrostrat names at https://macrostrat.org/api/v2/defs/strat_names?all.
 
-If your unit name is not currently recognized by Macrostrat, you will have to submit a new unit name (see [Submitting New Strat Names]()). Please note that all strat names need to be attached to a citable (i.e., published), peer-reviewed reference.
+If your unit name is not currently recognized by Macrostrat, you will have to submit a new unit name (see [Submitting New Strat Names]()). Please note that all strat names need to be attached to a citable (i.e., published), peer-reviewed reference. Multiple strat_names can be given (;-delimited), but all strat_names must be recognized by Macrostrat.
 
 ### Geologic Ages
 Macrostrat expresses all of its ages as `t_interval` (top interval) and `b_interval` (bottom_interval). Despite the names, these ages are chronostratigraphic rather than lithostratigraphic - i.e., top interval is always the youngest interval and bottom interval is always the oldest interval, ***even if the bed is overturned***.
@@ -141,3 +144,5 @@ Macrostrat field | GeMS analogue | Examples
 `dip_dir` | no analogue | 243
 `orig_id` | `Stations::StationID` or `Stations::FieldSampleID` or `OrientationPoints::StationID`| 1342
 
+## Accepted GIS Formats
+Macrostrat can, in principle, work with any OGR compliant vector format (https://www.gdal.org/ogr_formats.html). We are fond of GeoJSON, but can work with any format including proprietary ESRI formats. Our only caution is that **ESRI Shapefiles have hard-coded character limits** for both field names and cells. This means that the various description and comments fields tracked by Macrostrat may end up truncated. We therefore strongly recommend against using Shapefiles.
