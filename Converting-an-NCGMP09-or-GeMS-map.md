@@ -145,4 +145,4 @@ Macrostrat field | GeMS analogue | Examples
 `orig_id` | `Stations::StationID` or `Stations::FieldSampleID` or `OrientationPoints::StationID`| 1342
 
 ## Accepted GIS Formats
-Macrostrat can, in principle, work with any OGR compliant vector format (https://www.gdal.org/ogr_formats.html). We are fond of GeoJSON, but can work with any format including proprietary ESRI formats. Our only caution is that **ESRI Shapefiles have hard-coded character limits** for both field names and cells. This means that the various description and comments fields tracked by Macrostrat may end up truncated. We therefore strongly recommend against using Shapefiles.
+Macrostrat can, in principle, work with any OGR compliant vector format (https://www.gdal.org/ogr_formats.html). We are fond of GeoJSON, but can work with any format including proprietary ESRI formats. Our only caution is that **ESRI Shapefiles have hard-coded character limits** for both field names and cells, and information may end up being lost due to truncation of text.
