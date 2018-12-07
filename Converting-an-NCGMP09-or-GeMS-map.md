@@ -62,7 +62,7 @@ Macrostrat field | GeMS analogue | Examples
 
 The `strat_name` field is a formal field that is validated against the lexicon of recognized unit names in the Macrostrat Database. This lexicon comes from a variety of sources - e.g., the [U.S.G.S. Lexicon](https://ngmdb.usgs.gov/Geolex/search). You can find the list of currently recognized Macrostrat stratigraphic names at https://macrostrat.org/api/v2/defs/strat_names?all or as a [CSV](https://macrostrat.org/api/v2/defs/strat_names?all&format=csv)
 
-If your unit name is not currently recognized by Macrostrat, you will have to submit a new unit name (see [Submitting New Strat Names]()). Please note that all strat names need to be attached to a citable (i.e., published), peer-reviewed reference. Multiple strat_names can be given (;-delimited), but all strat_names must be recognized by Macrostrat.
+If your unit name is not currently recognized by Macrostrat, you will have to submit a new unit name (see [Submitting New Strat Names]()). Please note that all strat names need to be attached to a citable (i.e., published), peer-reviewed reference. Multiple strat_names can be given (;-delimited), but all strat_names must be recognized by Macrostrat. You can leave the strat_name field blank if the unit being described is NOT a formal unit - e.g., sediment, undivided; Pleistocene Alluvium; Cretaceous Volcanics.
 
 ### Geologic Ages
 Macrostrat expresses all of its ages as `t_interval` (top interval) and `b_interval` (bottom_interval). Despite the names, these ages are chronostratigraphic rather than lithostratigraphic - i.e., top interval is always the youngest interval and bottom interval is always the oldest interval, ***even if the bed is overturned***.
@@ -75,7 +75,7 @@ Macrostrat field | GeMS analogue | Examples
 All geologic ages need to come from officially recognized geologic timescales - e.g., the International Commission for Stratigraphy. You can find a comprehensive list of recognized geologic time intervals at https://macrostrat.org/api/v2/defs/intervals?all or as a [CSV](https://macrostrat.org/api/v2/defs/intervals?all&format=csv)
 
 ### Unit Lithologies
-Explicitly listed lithologies are a key feature of the Macrostrat database. Maps that do not report any liths are **inadmissible**. A list of accepted lithologies can be found at https://macrostrat.org/api/v2/defs/lithologies?all.
+Explicitly listed lithologies are a key feature of the Macrostrat database. Maps that do not report any liths are **inadmissible**. A list of accepted lithologies can be found at https://macrostrat.org/api/v2/defs/lithologies?all or as a [CSV](https://macrostrat.org/api/v2/defs/lithologies?all).
 
 This should be as complete of a list as possible and may include information taken from any source associated with the published geologic map - e.g., a supplemental text report, the .gdb attribute tables.
 
