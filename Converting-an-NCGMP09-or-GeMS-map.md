@@ -60,7 +60,7 @@ Macrostrat field | GeMS analogue | Examples
 ----- | ----- | -----
 `strat_name` | `DescriptionOfMapUnits::Name` | "Chemehuevi Formation, gravel unit, sand facies" -> Chemehuevi Formation"
 
-The `strat_name` field is a formal field that is validated against the lexicon of recognized unit names in the Macrostrat Database. This lexicon comes from a variety of sources - e.g., the [U.S.G.S. Lexicon](https://ngmdb.usgs.gov/Geolex/search). You can find the list of currently recognized Macrostrat names at https://macrostrat.org/api/v2/defs/strat_names?all.
+The `strat_name` field is a formal field that is validated against the lexicon of recognized unit names in the Macrostrat Database. This lexicon comes from a variety of sources - e.g., the [U.S.G.S. Lexicon](https://ngmdb.usgs.gov/Geolex/search). You can find the list of currently recognized Macrostrat stratigraphic names at https://macrostrat.org/api/v2/defs/strat_names?all or as a [CSV](https://macrostrat.org/api/v2/defs/strat_names?all&format=csv)
 
 If your unit name is not currently recognized by Macrostrat, you will have to submit a new unit name (see [Submitting New Strat Names]()). Please note that all strat names need to be attached to a citable (i.e., published), peer-reviewed reference. Multiple strat_names can be given (;-delimited), but all strat_names must be recognized by Macrostrat.
 
@@ -72,7 +72,7 @@ Macrostrat field | GeMS analogue | Examples
 `t_interval` | `DescriptionOfMapUnits::Age` | "Pleistocene -> Pleistocene"; "Cretaceous - Eocene" -> "Eocene"
 `b_interval` | `DescriptionOfMapUnits::Age` | "Pleistocene -> Pleistocene"; "Cretaceous - Eocene" -> "Cretaceous"
 
-All geologic ages need to come from officially recognized geologic timescales - e.g., the International Commission for Stratigraphy. You can find a comprehensive list of recognized geologic time intervals at https://macrostrat.org/api/v2/defs/intervals?all.
+All geologic ages need to come from officially recognized geologic timescales - e.g., the International Commission for Stratigraphy. You can find a comprehensive list of recognized geologic time intervals at https://macrostrat.org/api/v2/defs/intervals?all or as a [CSV](https://macrostrat.org/api/v2/defs/intervals?all&format=csv)
 
 ### Unit Lithologies
 Explicitly listed lithologies are a key feature of the Macrostrat database. Maps that do not report any liths are **inadmissible**. A list of accepted lithologies can be found at https://macrostrat.org/api/v2/defs/lithologies?all.
