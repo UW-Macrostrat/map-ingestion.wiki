@@ -75,9 +75,9 @@ Macrostrat field | GeMS analogue | Examples
 All geologic ages need to come from officially recognized geologic timescales - e.g., the International Commission for Stratigraphy. You can find a comprehensive list of recognized geologic time intervals at https://macrostrat.org/api/v2/defs/intervals?all or as a [CSV](https://macrostrat.org/api/v2/defs/intervals?all&format=csv)
 
 ### Unit Lithologies and Environments
-Explicitly listed lithologies are a key feature of the Macrostrat database. Maps that do not report any liths are **inadmissible**. A list of accepted lithologies can be found at https://macrostrat.org/api/v2/defs/lithologies?all or as a [CSV](https://macrostrat.org/api/v2/defs/lithologies?all).
+Explicitly listed lithologies are a key feature of the Macrostrat database. Maps that do not report any liths are **inadmissible**. A list of accepted lithologies can be found at https://macrostrat.org/api/v2/defs/lithologies?all or as a [CSV](https://macrostrat.org/api/v2/defs/lithologies?all&format=csv). A list of accepted environments (genetic lithologies) can be found at https://macrostrat.org/api/v2/defs/environments?all or as a [CSV](https://macrostrat.org/api/v2/defs/environments?all&format=csv)
 
-This should be as complete of a list as possible and may include information taken from any source associated with the published geologic map - e.g., a supplemental text report, the .gdb attribute tables.
+This should be as complete of a list as possible and may include information taken from any source associated with the published geologic map - e.g., a supplemental text report, the .gdb attribute tables. 
 
 Macrostrat field | GeMS analogue | Examples
 ----- | ----- | -----
