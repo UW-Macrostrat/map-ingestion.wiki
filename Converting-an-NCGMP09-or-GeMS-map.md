@@ -10,7 +10,7 @@ A geologic map in Macrostrat consists of the following information:
 + [Unit Names](#unit-names)
 + [Geologic Intervals](#geologic-intervals)
 + [Unit Descriptions](#unit-descriptions)
-+ [Unit Lithologies and Environments](#unit-lithologies-and-environments)
++ [~~Unit Lithologies and Environments~~](#unit-lithologies-and-environments) (Note: This is optional)
 
 #### Lines (Optional)
 + [Lines General Instructions](#lines-general-instructions)
@@ -75,14 +75,14 @@ Macrostrat field | GeMS analogue | Examples
 All geologic ages need to come from officially recognized geologic timescales - e.g., the International Commission for Stratigraphy. You can find a comprehensive list of recognized geologic time intervals at https://macrostrat.org/api/v2/defs/intervals?all or as a [CSV](https://macrostrat.org/api/v2/defs/intervals?all&format=csv)
 
 ### Unit Lithologies and Environments
-Explicitly listed lithologies are a key feature of the Macrostrat database. Maps that do not report any liths are **inadmissible**. A list of accepted lithologies can be found at https://macrostrat.org/api/v2/defs/lithologies?all or as a [CSV](https://macrostrat.org/api/v2/defs/lithologies?all&format=csv). A list of accepted environments (genetic lithologies) can be found at https://macrostrat.org/api/v2/defs/environments?all or as a [CSV](https://macrostrat.org/api/v2/defs/environments?all&format=csv)
+A list of accepted Macrostrat lithology vocabularies can be found at https://macrostrat.org/api/v2/defs/lithologies?all or as a [CSV](https://macrostrat.org/api/v2/defs/lithologies?all&format=csv). A list of accepted environments (genetic lithologies) can be found at https://macrostrat.org/api/v2/defs/environments?all or as a [CSV](https://macrostrat.org/api/v2/defs/environments?all&format=csv)
 
-This should be as complete of a list as possible and may include information taken from any source associated with the published geologic map - e.g., a supplemental text report, the .gdb attribute tables. 
+Macrostrat will automatically index the occurrence of these vocabularies from the Description, GeneralLithology, and IGS_Lithology fields of the GeMS format and no additional work is needed. The only situation where additional lithology information should be added is if it is contained in a separate PDF description.
 
 Macrostrat field | GeMS analogue | Examples
 ----- | ----- | -----
-`lith` | `DescriptionOfMapUnits::IGS_Lithology` | rhyolite; dacite; tonalite
-`environ` | `DescriptionOfMapUnits::GeneralLithology | Alluvial; Marine
+`lith` | `DescriptionOfMapUnits::IGS_Lithology` and `DescriptionOfMapUnits::Description`| rhyolite; dacite; tonalite
+`environ` | `DescriptionOfMapUnits::GeneralLithology and `DescriptionOfMapUnits::Description` | alluvial Fan; marine indet.; glacial indet.
 
 ### Unit Descriptions
 Unit descriptions for Macrostrat maps must be fully embedded in the attribute tables. There are two potential locations where unit descriptions may be held in NCGMP09 and GeMS geologic maps: 1) in the DescriptionOfMapUnits table or 2) in a separate PDF or text report.
