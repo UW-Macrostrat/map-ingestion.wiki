@@ -10,7 +10,7 @@ A geologic map in Macrostrat consists of the following information:
 + [Unit Names](#unit-names)
 + [Geologic Intervals](#geologic-intervals)
 + [Unit Descriptions](#unit-descriptions)
-+ [Unit Lithologies](#unit-lithologies)
++ [Unit Lithologies and Environments](#unit-lithologies-and-environments)
 
 #### Lines (Optional)
 + [Lines General Instructions](#lines-general-instructions)
@@ -74,14 +74,15 @@ Macrostrat field | GeMS analogue | Examples
 
 All geologic ages need to come from officially recognized geologic timescales - e.g., the International Commission for Stratigraphy. You can find a comprehensive list of recognized geologic time intervals at https://macrostrat.org/api/v2/defs/intervals?all or as a [CSV](https://macrostrat.org/api/v2/defs/intervals?all&format=csv)
 
-### Unit Lithologies
+### Unit Lithologies and Environments
 Explicitly listed lithologies are a key feature of the Macrostrat database. Maps that do not report any liths are **inadmissible**. A list of accepted lithologies can be found at https://macrostrat.org/api/v2/defs/lithologies?all or as a [CSV](https://macrostrat.org/api/v2/defs/lithologies?all).
 
 This should be as complete of a list as possible and may include information taken from any source associated with the published geologic map - e.g., a supplemental text report, the .gdb attribute tables.
 
 Macrostrat field | GeMS analogue | Examples
 ----- | ----- | -----
-`lith` | *** | rhyolite; dacite; tonalite
+`lith` | `DescriptionOfMapUnits::IGS_Lithology` | rhyolite; dacite; tonalite
+`environ` | `DescriptionOfMapUnits::GeneralLithology | Alluvial; Marine
 
 ### Unit Descriptions
 Unit descriptions for Macrostrat maps must be fully embedded in the attribute tables. There are two potential locations where unit descriptions may be held in NCGMP09 and GeMS geologic maps: 1) in the DescriptionOfMapUnits table or 2) in a separate PDF or text report.
