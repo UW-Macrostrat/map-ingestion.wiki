@@ -1,19 +1,18 @@
 # Macrostrat Geologic Map Schema
 Written by John Czaplewski and Andrew Zaffos, University of Wisconsin-Madison, Department of Geosciences
 
-[Introduction](#introduction)  
-[Motivation](#motivation)  
-[Vocabularies](#vocabularies)  
-[Data formats and storage](#data-formats-and-storage)  
-[Data Specification](#gis-data-spec)
++ [Introduction](#introduction)  
++ [Motivation](#motivation)  
++ [Vocabularies](#vocabularies)  
++ [Data formats and storage](#data-formats-and-storage)  
++ [Data Specification](#gis-data-spec)
   + [Summmary](#gis-data-spec)
   + [Units](#units)
   + [Lines](#lines)  
   + [Points]()  
-
-[In Defense of More Rigid Standards](#in-defense-of-more-rigid-standards)  
-[Example Implementation](#example-implementation)
-[References](#refernces)
++ [In Defense of More Rigid Standards](#in-defense-of-more-rigid-standards)  
++ [Example Implementation](#example-implementation)
++ [References](#references)
 
 ## Introduction
 Geologic maps are produced for diverse purposes by diverse organizations and individuals all over the world. The following schema, however, identifies the common attributes shared by all geologic maps, and proposes a standardized method of integrating heterogenous map products into a single, unified database. It does not seek to fully capture the intricacies and needs of every geologic mapper - instead the MGMS defines a common ground and allows individual implementations to add ancillary attributes as desired.
