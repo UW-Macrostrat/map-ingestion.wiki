@@ -1,4 +1,5 @@
 # Macrostrat Geologic Map Schema
+Written by John Czaplewski and Andrew Zaffos, University of Wisconsin-Madison, Department of Geosciences
 
 [Introduction](#introduction)  
 [Motivation](#motivation)  
